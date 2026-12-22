@@ -42,7 +42,7 @@ button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 <g id="sun"><circle cx="600" cy="0" r="150" fill="url(#halo)"/><circle cx="600" cy="0" r="46" fill="#ffc94d"/></g>
 <path fill="#7f8edb" d="M0 330V250L110 190 210 262 330 172 450 270 560 205 680 276 800 180 930 268 1050 196 1200 262V330Z"/>
 <path fill="#3f4fa8" d="M0 330 120 268 230 300 420 196 530 268 600 236 700 290 840 218 960 300 1090 246 1200 292V330Z"/>
-<path fill="#f6f8ff" d="M420 196 474 231 452 238 436 226 420 244 402 230 380 236 368 224ZM840 218 886 248 866 252 850 240 834 256 818 242 796 242ZM600 236 632 254 612 262 598 252 582 260 568 254ZM330 172 372 206 350 206 334 194 312 208 296 198ZM800 180 842 206 820 208 804 196 782 210 764 199Z"/>
+<path id="snow" fill="#6f7dcc" d="M420 196 474 231 452 238 436 226 420 244 402 230 380 236 368 224ZM840 218 886 248 866 252 850 240 834 256 818 242 796 242ZM600 236 632 254 612 262 598 252 582 260 568 254ZM330 172 372 206 350 206 334 194 312 208 296 198ZM800 180 842 206 820 208 804 196 782 210 764 199Z"/>
 <rect y="330" width="1200" height="270" fill="url(#sea)"/>
 <g id="glint" fill="#ffe3a0"><rect x="545" y="340" width="110" height="5" rx="2.5"/><rect x="560" y="354" width="90" height="5" rx="2.5"/><rect x="530" y="370" width="120" height="5" rx="2.5"/><rect x="566" y="388" width="84" height="5" rx="2.5"/><rect x="545" y="408" width="70" height="5" rx="2.5"/></g>
 <g class="boat"><path fill="#fff" d="M768 338V384H734Z"/><path fill="#ff8a6b" d="M774 348V384H798Z"/><path fill="#1b2350" d="M728 388H806L794 404H742Z"/></g>
@@ -137,7 +137,7 @@ function dawn(p){
  const top=['#16204f','#5566c4','#758bfd'],bot=['#3d4390','#ff9e7a','#ffe3b0'],k=p<.5?0:1,t=p*2-k;
  $('scene').style.background=`linear-gradient(${mix(top[k],top[k+1],t)},${mix(bot[k],bot[k+1],t)} 55%)`;
  $('sun').style.transform=`translateY(${350-p*190}px)`;
- $('glint').style.opacity=p; $('stars').style.opacity=Math.max(0,1-p*1.6);
+ $('glint').style.opacity=p; $('snow').style.fill=mix('#6f7dcc','#f6f8ff',Math.min(1,p*2)); $('stars').style.opacity=Math.max(0,1-p*1.6);
 }
 
 function ask(){
