@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Світанок для Анни</title>
+<meta name="claude:search" content="Святковий квіз-привітання для Анни від команди. 10 питань про Анну, гори, море й комунікації; з кожною відповіддю над горами вище сходить сонце, а наприкінці з'являються побажання до дня народження й Нового 2027 року. Birthday quiz with a sunrise over mountains and sea.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Unbounded:wght@600&display=swap">
+<style>
+/* Ніч після сонцестояння: кожна відповідь піднімає сонце над горами й морем. Одна палітра для обох тем. */
+:root{color-scheme:light;--ink:#1b2350;--sea:#1c3f7c;--blue:#4a5fd6;--sun:#ffc94d;--coral:#ff8a6b;--snow:#f6f8ff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--sea);color:var(--ink);font:17px/1.5 "Golos Text",Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,.score{font-family:Unbounded,"Golos Text",Helvetica,sans-serif;font-weight:600;line-height:1.12;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;cursor:pointer;min-height:48px}
+button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.scene{position:fixed;inset:0 0 auto;height:60vh;min-height:360px;background:linear-gradient(#16204f,#3d4390)}
+.scene::after{content:"";position:absolute;inset:auto 0 0;height:32%;background:linear-gradient(#1c3f7c00,#1c3f7c)}
+.scene svg{display:block;width:100%;height:100%}
+#sun,#glint{transition:transform 1.4s cubic-bezier(.3,.9,.4,1),opacity 1.4s}
+#stars{transition:opacity 1.4s}
+#winter[hidden]{display:none}
+.flake{animation:fall linear infinite}
+@keyframes fall{from{transform:translateY(-20px)}to{transform:translate(30px,620px)}}
+.boat{animation:sway 5s ease-in-out infinite;transform-origin:770px 392px}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(3px)}}
+</style>
+<div class="scene" id="scene" aria-hidden="true">
+<svg viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice">
+<defs>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f8cf0"/><stop offset="1" stop-color="#1c3f7c"/></linearGradient>
+<radialGradient id="halo"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".85"/><stop offset="1" stop-color="#ffc94d" stop-opacity="0"/></radialGradient>
+</defs>
+<g id="stars" fill="#fff"></g>
+<g id="sun"><circle cx="600" cy="0" r="150" fill="url(#halo)"/><circle cx="600" cy="0" r="46" fill="#ffc94d"/></g>
+<path fill="#7f8edb" d="M0 330V250L110 190 210 262 330 172 450 270 560 205 680 276 800 180 930 268 1050 196 1200 262V330Z"/>
+<path fill="#3f4fa8" d="M0 330 120 268 230 300 420 196 530 268 600 236 700 290 840 218 960 300 1090 246 1200 292V330Z"/>
+<path fill="#f6f8ff" d="M420 196 474 231 452 238 436 226 420 244 402 230 380 236 368 224ZM840 218 886 248 866 252 850 240 834 256 818 242 796 242ZM600 236 632 254 612 262 598 252 582 260 568 254ZM330 172 372 206 350 206 334 194 312 208 296 198ZM800 180 842 206 820 208 804 196 782 210 764 199Z"/>
+<rect y="330" width="1200" height="270" fill="url(#sea)"/>
+<g id="glint" fill="#ffe3a0"><rect x="545" y="340" width="110" height="5" rx="2.5"/><rect x="560" y="354" width="90" height="5" rx="2.5"/><rect x="530" y="370" width="120" height="5" rx="2.5"/><rect x="566" y="388" width="84" height="5" rx="2.5"/><rect x="545" y="408" width="70" height="5" rx="2.5"/></g>
+<g class="boat"><path fill="#fff" d="M768 338V384H734Z"/><path fill="#ff8a6b" d="M774 348V384H798Z"/><path fill="#1b2350" d="M728 388H806L794 404H742Z"/></g>
+<g id="firs" fill="#1b2a63"></g>
+<g id="winter" hidden></g>
+</svg>
+</div>
+
+<style>
+main{position:relative;max-width:680px;margin:auto;padding:0 16px 40px}
+.sky{height:40vh;min-height:250px;padding-top:max(28px,5vh);text-align:center;color:#fff;margin-inline:calc(50% - 50vw);padding-inline:16px}
+.sky h1{font-size:clamp(29px,4.6vw,46px);text-shadow:0 2px 18px #16204f99}
+.sky p{margin-top:12px;font-size:18px}
+.card{background:var(--snow);border-radius:24px;padding:24px 22px;box-shadow:0 18px 50px #0b1a4055}
+.card p+p{margin-top:12px}
+.go{border:0;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:600;padding:10px 26px;margin-top:20px}
+.go:hover{background:#ffd878}
+.tag{display:flex;justify-content:space-between;gap:12px;font-weight:600;color:var(--blue);font-size:15px}
+.card h2{font-size:clamp(19px,4.6vw,25px);line-height:1.3;margin:10px 0 18px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;background:#fff;color:var(--ink);border:2px solid #cdd5fa;border-radius:14px;padding:10px 16px}
+.opts button:hover:enabled{border-color:var(--blue)}
+.opts button:disabled{cursor:default;color:#59618c}
+.opts .yes:disabled{background:var(--sun);border-color:var(--sun);color:var(--ink);font-weight:600}
+.opts .no:disabled{border-color:var(--coral);color:var(--ink)}
+.note{margin-top:18px}
+.score{font-size:20px}
+.card .bd{font-size:clamp(25px,6vw,36px);line-height:1.15;color:var(--blue);margin:22px 0 14px}
+.sign{font-weight:600}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+<main>
+<div class="sky" id="sky"><h1>Анно, з&nbsp;Днем народження!</h1><p>Цей світанок ми приготували для тебе</p></div>
+<section class="card" id="card" aria-live="polite">
+<p>Найдовша ніч року вже позаду, і з твого дня народження світла щодня більшає. Гарно ти обрала дату!</p>
+<p>Тут 10 питань: про тебе, гори, море та комунікації. Після кожної відповіді сонце підіймається трохи вище.</p>
+<button class="go" id="start" type="button">Почати світанок</button>
+</section>
+</main>
+<canvas id="cv" aria-hidden="true"></canvas>
+
+<script>
+{
+// a — номер правильної відповіді (з нуля); a: -1 — правильні всі
+const Q = [
+ {t:"Про тебе", q:"Почнімо з простого. Що дає тобі заряд для якісної роботи?",
+  o:["Правки о 23:00","Дедлайн на вчора","Вчасний відпочинок","Сьома кава поспіль"], a:2,
+  n:"Вчасний відпочинок, а ще приємна атмосфера в команді. Сьогодні маєш повне право на обидва пункти."},
+ {t:"Про твій день", q:"Що відбувається зі світловим днем після 22 грудня?",
+  o:["Він довшає","Він коротшає","Він не змінюється до січня","Він бере відпустку"], a:0,
+  n:"Він довшає! Зимове сонцестояння цього року було 21 грудня ввечері, тож саме з твого свята починається рух до світла."},
+ {t:"Про гори", q:"Найвища гора України — Говерла. А яка друга за висотою?",
+  o:["Хом'як","Петрос","Піп Іван Чорногірський","Бребенескул"], a:3,
+  n:"Бребенескул, трохи вище за 2030 метрів. А поруч є однойменне високогірне озеро: майже гори й море одночасно."},
+ {t:"Про комунікації", q:"Ти пропонувала додати мемів у життя ГО. А хто вигадав саме слово «мем»?",
+  o:["Марк Цукерберг","Стів Джобс","Біолог Річард Докінз","Хтось із нашого робочого чату"], a:2,
+  n:"Річард Докінз, у книжці «Егоїстичний ген» 1976 року. Тож меми — це майже наука. Пропозицію підтримуємо!"},
+ {t:"Про тебе", q:"Якого літа почався твій шлях у нашій команді?",
+  o:["2019","2020","2024","2022"], a:3,
+  n:"Літо 2022-го. Дякуємо, що відтоді ти з нами."},
+ {t:"Про море", q:"Чому Чорне море влітку іноді світиться вночі?",
+  o:["У ньому відбиваються зорі","Світиться планктон","Світиться сіль","Медузи влаштовують вечірку"], a:1,
+  n:"Це крихітний планктон ноктилюка: він спалахує, коли воду потривожити. Бажаємо тобі побачити це наживо, у мирі."},
+ {t:"Про тебе", q:"Яку книжку ти порадиш, якщо тебе попросять?",
+  o:["«Вибір» Едіт Еґер","«Атомні звички» Джеймса Кліра","«Тигролови» Івана Багряного","«Кобзар» Тараса Шевченка"], a:0,
+  n:"«Вибір» Едіт Еґер: про те, що навіть у найтемніші часи ми можемо обирати, ким бути."},
+ {t:"Про роботу", q:"Посібник «Навичок для інклюзивності» тримається на чотирьох рівнях: бачити, взаємодіяти, розпізнавати і…",
+  o:["Контролювати","Звітувати","Спрямовувати","Погоджувати в трьох інстанціях"], a:2,
+  n:"Спрямовувати. А твоя робота допомогла людям дізнатися про цей проєкт."},
+ {t:"Про тебе", q:"У якому напрямі ти хочеш розвиватися, бо «все інше вже реалізовую»?",
+  o:["Гончарство","Ментальне здоров'я","Програмування","Бухгалтерський облік"], a:1,
+  n:"Ментальне здоров'я. А «все інше вже реалізовую» — готовий девіз на наступний рік."},
+ {t:"Наостанок", q:"Найкраще ти відпочиваєш поруч із морем або горами. Куди вирушаєш цього року?",
+  o:["До моря","У гори","І до моря, і в гори","Спершу виспатися, а там побачимо"], a:-1,
+  n:"Тут усі відповіді правильні. Нехай здійсниться саме та, яку ти обрала!"}
+];
+const $=i=>document.getElementById(i), card=$('card'), sky=$('sky'), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let idx=-1, score=0;
+
+// сцена
+let s='';for(let i=0;i<70;i++)s+=`<circle cx="${(i*197)%1200}" cy="${(i*83)%230}" r="${1+i%3*.6}"/>`;
+$('stars').innerHTML=s;
+const fir=(x,y,k)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0-90 22-52H12L32-22H18L42 14H-42L-18-22H-32L-12-52H-22Z"/>`;
+$('firs').innerHTML='<path d="M0 372Q150 352 330 420L300 600H0ZM1200 366Q1060 356 900 426L940 600H1200Z"/>'+
+ [[60,372,1],[130,374,.8],[200,384,.95],[262,402,.65],[1140,372,1],[1064,376,.85],[990,392,.7]].map(f=>fir(...f)).join('');
+// новорічний екран: сніг і вогники на ялинках
+let w='';for(let i=0;i<90;i++)w+=`<circle class="flake" cx="${(i*149)%1200}" cy="0" r="${2+i%3}" fill="#fff" style="animation-duration:${9+i%7}s;animation-delay:-${(i*1.7)%15}s"/>`;
+[[60,372,1],[130,374,.8],[200,384,.95],[262,402,.65],[1140,372,1],[1064,376,.85],[990,392,.7]].forEach(([a,b,k])=>[[0,-88],[-8,-58],[9,-46],[-14,-30],[5,-24],[20,-10],[-22,2],[0,4]].forEach(([u,v],i)=>w+=`<circle cx="${a+u*k}" cy="${b+v*k}" r="${i?3.6*k:6*k}" fill="${['#ffc94d','#ff8a6b','#f6f8ff'][i%3]}"/>`));
+$('winter').innerHTML=w;
+const mix=(a,b,t)=>'rgb('+[1,3,5].map(i=>{const x=parseInt(a.substr(i,2),16),y=parseInt(b.substr(i,2),16);return Math.round(x+(y-x)*t)})+')';
+function dawn(p){
+ const top=['#16204f','#5566c4','#758bfd'],bot=['#3d4390','#ff9e7a','#ffe3b0'],k=p<.5?0:1,t=p*2-k;
+ $('scene').style.background=`linear-gradient(${mix(top[k],top[k+1],t)},${mix(bot[k],bot[k+1],t)} 55%)`;
+ $('sun').style.transform=`translateY(${350-p*190}px)`;
+ $('glint').style.opacity=p; $('stars').style.opacity=Math.max(0,1-p*1.6);
+}
+
+function ask(){
+ const c=Q[idx]; sky.innerHTML='';
+ card.innerHTML=`<div class="tag"><span>${c.t}</span><span>${idx+1} з ${Q.length}</span></div><h2>${c.q}</h2><div class="opts">${c.o.map((x,i)=>`<button type="button" id="o${i}">${x}</button>`).join('')}</div>`;
+ c.o.forEach((_,i)=>$('o'+i).addEventListener('click',()=>answer(i)));
+ scrollTo({top:0,behavior:still?'auto':'smooth'});
+}
+function answer(i){
+ const c=Q[idx], ok=c.a<0||i===c.a, last=idx===Q.length-1;
+ c.o.forEach((_,k)=>$('o'+k).disabled=true);
+ $('o'+(c.a<0?i:c.a)).classList.add('yes');
+ if(ok)score++; else $('o'+i).classList.add('no');
+ dawn((idx+1)/Q.length);
+ const d=document.createElement('div'); d.className='note';
+ d.innerHTML=`<p><b>${ok?'Так!':'Майже! Але сонце все одно сходить.'}</b> ${c.n}</p><button class="go" id="next" type="button">${last?'Зустріти світанок':'Далі'}</button>`;
+ card.append(d);
+ $('next').addEventListener('click',()=>{ if(last)finale(); else{idx++;ask()} });
+ $('next').focus({preventScroll:true});
+ d.scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});
+ if(ok)party(innerWidth/2,innerHeight*.35,30);
+}
+function finale(){
+ idx=Q.length; dawn(1); sky.innerHTML='';
+ const m=score===Q.length?'Ідеально! Себе ти знаєш чудово, і гори з морем теж.':score>=7?'Чудовий результат! Сонце у зеніті.':'Сонце зійшло, а це сьогодні головне.';
+ card.innerHTML=`<p class="tag"><span>Твій результат</span><span class="score">${score} з ${Q.length}</span></p><p>${m}</p>
+ <h2 class="bd">Анно, з Днем народження!</h2>
+ <p>Дякуємо за твої слова, які допомагають людям почути одне одного, і за тепло, з яким ти працюєш.</p>
+ <p>Бажаємо миру, вчасного відпочинку, добрих людей поруч, моря й гір стільки, скільки захочеш, і влучних мемів у кожному чаті.</p>
+ <p>Найдовша ніч року вже позаду, і з твого свята світла щодня більшає. Нехай так буде і в житті.</p>
+ <p class="sign">Обіймаємо, твоя команда ГО «Український професійний розвиток»</p>
+ <button class="go" id="ny" type="button">І ще одне привітання</button>`;
+ $('ny').addEventListener('click',newYear);
+ scrollTo({top:0});
+ for(let k=0;k<5;k++)setTimeout(()=>party(innerWidth*(.1+.2*k),innerHeight*.3,60),k*250);
+}
+
+function newYear(){
+ idx=Q.length+1; dawn(0); $('winter').removeAttribute('hidden');
+ sky.innerHTML='<h1>З Новим 2027 роком!</h1><p>І нехай він буде світлим</p>';
+ card.innerHTML=`<p>Анно, свята в тебе йдуть одне за одним, тож вітаємо одразу з обома.</p>
+ <p>Нехай 2027-й принесе мир, добрі новини та спокійні ночі. Нехай рідні будуть поруч, плани здійснюються без правок в останню хвилину, а на море, гори й себе завжди вистачає часу.</p>
+ <p>Дякуємо, що цей рік ми пройшли разом. Обіймаємо!</p>
+ <p class="sign">Твоя команда ГО «Український професійний розвиток»</p>
+ <button class="go" id="again" type="button">Пройти ще раз</button>`;
+ $('again').addEventListener('click',()=>{idx=0;score=0;$('winter').setAttribute('hidden','');dawn(0);ask()});
+ scrollTo({top:0});
+}
+
+// конфеті
+const cv=$('cv'),x=cv.getContext('2d'),col=['#ffc94d','#ff8a6b','#f6f8ff','#758bfd'];let ps=[],on=false;
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();addEventListener('resize',size);
+function party(px,py,n){ if(still)return;
+ for(let i=0;i<n;i++){const a=Math.random()*6.28,v=2+Math.random()*7;ps.push({x:px,y:py,u:Math.cos(a)*v,v:Math.sin(a)*v-4,r:Math.random()*6,c:col[i%4],l:110})}
+ if(!on){on=true;requestAnimationFrame(tick)} }
+function tick(){ x.clearRect(0,0,cv.width,cv.height); ps=ps.filter(p=>p.l-->0);
+ for(const p of ps){p.v+=.2;p.x+=p.u;p.y+=p.v;p.r+=.12;x.save();x.globalAlpha=Math.min(1,p.l/30);x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-5,-3,10,6);x.restore()}
+ if(ps.length)requestAnimationFrame(tick);else on=false; }
+
+$('start').addEventListener('click',()=>{idx=0;ask()});
+const boot=d=>{ if(d&&d.idx>=0){score=d.score;idx=d.idx;if(idx>Q.length)newYear();else if(idx===Q.length)finale();else{dawn(idx/Q.length);ask()}} else dawn(0) };
+const h=window.claude?.hot; h?.snapshot?.(()=>({idx,score}));
+if(h?.ready)h.ready(boot);else boot(h?.data);
+}
+</script>
+</body>
+</html>
